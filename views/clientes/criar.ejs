@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Novo Cliente - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'clientes' }) %>
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Cadastrar Novo Cliente</h2>
+            <a href="/cliente/lista" class="btn-voltar">Voltar à Lista</a>
+        </div>
+        <div class="form-card">
+            <form action="/cliente/criar" method="POST">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" 
+                required placeholder="Digite o nome completo do cliente"   >
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" 
+                required placeholder="Digite o CPF do cliente" >
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" name="telefone" 
+                required placeholder="Digite o telefone do cliente" >
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" 
+                required placeholder="Digite o e-mail do cliente" >
+                <button type="submit" class="btn-salvar">Salvar</button>
+
+            </form>
+        </div>
+    </main>
+    <%- include('../partials/rodape') %>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Excluir Cliente - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'clientes' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Excluir Cliente</h2>
+            <a href="/cliente/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+        <div class="form-card">
+            <p>Tem certeza que deseja excluir o cliente abaixo?</p>
+            <p><strong>Nome:</strong> <%= dado.nome %></p>
+            <p><strong>E-mail:</strong> <%= dado.email %></p>
+
+            <form action="/cliente/apagar" method="POST" class="acoes-exclusao">
+                <input type="hidden" name="id" value="<%= dado.id_cliente %>">
+                <button type="submit" class="btn-confirmar-exclusao">Confirmar Exclusão</button>
+                <a href="/cliente/lista" class="btn-limpar">Cancelar</a>
+            </form>
+        </div>
+    </main>
+    <%- include('../partials/rodape') %>
+</body>
+</html>

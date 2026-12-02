@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Início - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('partials/topo', { paginaAtiva: 'home' }) %>
+
+    <main class="container">
+        <section class="hero-banner">
+            <div class="hero-conteudo">
+                <div class="status-pill">
+                    <span class="status-ponto"></span>
+                    Sistema Ativo • Sessão Protegida
+                </div>
+                <h2>Painel Principal</h2>
+                <p>
+                    Bem-vindo(a), <strong><%= usuario.nome %></strong>. Gerencie clientes, veículos e ordens de agendamento da oficina em um só lugar.
+                </p>
+            </div>
+
+            <div class="hero-meta">
+                <span class="hero-meta-label">Data de hoje</span>
+                <span class="hero-meta-data" id="data-atual">--/--/----</span>
+            </div>
+        </section>
+
+        <div class="secao-cabecalho">
+            <div>
+                <h3>Módulos do Sistema</h3>
+                <p>Selecione uma área abaixo para visualizar ou gerenciar os registros</p>
+            </div>
+        </div>
+
+        <section class="menu-cards">
+            <a href="/cliente/lista" class="card card-clientes">
+                <div class="card-topo">
+                    <div class="card-icone" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <span class="card-tag">LGPD</span>
+                </div>
+                <h4>Clientes</h4>
+                <p>Cadastrar, buscar e editar clientes com armazenamento seguro de CPF protegido por criptografia.</p>
+                <div class="card-rodape">
+                    <span>Acessar clientes</span>
+                    <span class="card-seta" aria-hidden="true">→</span>
+                </div>
+            </a>
+
+            <a href="/veiculo/lista" class="card card-veiculos">
+                <div class="card-topo">
+                    <div class="card-icone" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <path d="M9 17h6"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                    </div>
+                    <span class="card-tag">Frota</span>
+                </div>
+                <h4>Veículos</h4>
+                <p>Gerenciar veículos por placa, marca, modelo e ano, mantendo o vínculo com seus proprietários.</p>
+                <div class="card-rodape">
+                    <span>Acessar veículos</span>
+                    <span class="card-seta" aria-hidden="true">→</span>
+                </div>
+            </a>
+
+            <a href="/agendamento/lista" class="card card-agendamentos">
+                <div class="card-topo">
+                    <div class="card-icone" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                            <path d="M8 14h.01"/>
+                            <path d="M12 14h.01"/>
+                            <path d="M16 14h.01"/>
+                        </svg>
+                    </div>
+                    <span class="card-tag">Serviços</span>
+                </div>
+                <h4>Agendamentos</h4>
+                <p>Consultar serviços ordenados por data, acompanhar atendimentos e atualizar horários agendados.</p>
+                <div class="card-rodape">
+                    <span>Acessar agendamentos</span>
+                    <span class="card-seta" aria-hidden="true">→</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="info-strip" aria-label="Recursos do sistema">
+            <div class="info-item">
+                <div class="info-icone azul" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="info-texto">
+                    <strong>Proteção LGPD</strong>
+                    <span>CPF criptografado com AES-256</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icone verde" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                    </svg>
+                </div>
+                <div class="info-texto">
+                    <strong>Banco Integrado</strong>
+                    <span>Dados centralizados no MySQL</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icone ambar" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="info-texto">
+                    <strong>Sessão Segura</strong>
+                    <span>Expiração automática em 30 min</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/rodape') %>
+
+    <script>
+        (function () {
+            const elementoData = document.getElementById('data-atual');
+            if (elementoData) {
+                const agora = new Date();
+                elementoData.textContent = agora.toLocaleDateString('pt-BR', {
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

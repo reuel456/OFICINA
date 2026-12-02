@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Editar Cliente - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'clientes' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Editar Cliente</h2>
+            <a href="/cliente/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+        <div class="form-card">
+            <form action="/cliente/editar" method="POST">
+                <input type="hidden" name="id" value="<%= dado.id_cliente %>">
+
+                <label for="nome">Nome Completo</label>
+                <input type="text" name="nome" id="nome" required value="<%= dado.nome %>">
+
+                <label for="cpf">CPF</label>
+                <input type="text" name="cpf" id="cpf" required value="<%= dado.cpf %>">
+
+                <label for="telefone">Telefone</label>
+                <input type="text" name="telefone" id="telefone" value="<%= dado.telefone %>">
+
+                <label for="email">E-mail</label>
+                <input type="email" name="email" id="email" value="<%= dado.email %>">
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
+    <%- include('../partials/rodape') %>
+</body>
+</html>

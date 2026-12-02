@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Clientes - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'clientes' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Lista de Clientes</h2>
+            <a href="/cliente/criar" class="btn-novo">+ Novo Cliente</a>
+        </div>
+
+        <!-- Recurso de Busca -->
+        <form action="/cliente/lista" method="GET" class="form-busca">
+            <input 
+                type="text" 
+                name="busca" 
+                placeholder="Buscar por nome ou e-mail..." 
+                value="<%= busca %>"
+            >
+            <button type="submit">Buscar</button>
+            <% if (busca) { %>
+                <a href="/cliente/lista" class="btn-limpar">Limpar</a>
+            <% } %>
+        </form>
+
+        <!-- Tabela de Clientes -->
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (dados.length === 0) { %>
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Nenhum cliente encontrado.</td>
+                    </tr>
+                <% } else { %>
+                    <% for (let dado of dados) { %>
+                        <tr>
+                            <td><%= dado.nome %></td>
+                            <td><%= dado.cpf %></td>
+                            <td><%= dado.telefone %></td>
+                            <td><%= dado.email %></td>
+                            <td class="acoes">
+                                <a href="/cliente/editar/<%= dado.id_cliente %>" class="btn-editar">Editar</a>
+                                <a href="/cliente/apagar/<%= dado.id_cliente %>" class="btn-apagar">Apagar</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                <% } %>
+            </tbody>
+        </table>
+    </main>
+    <%- include('../partials/rodape') %>
+</body>
+</html>

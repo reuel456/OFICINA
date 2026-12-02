@@ -1,0 +1,69 @@
+<%
+    const restanteMs = (typeof sessaoRestanteMs !== 'undefined' && sessaoRestanteMs !== null)
+        ? Number(sessaoRestanteMs)
+        : null;
+%>
+<footer class="rodape">
+    <div class="rodape-inner">
+        <div class="rodape-marca">
+            <strong>Oficina Mecânica</strong>
+            <span>Sistema de Gestão Acadêmico • © <%= new Date().getFullYear() %></span>
+        </div>
+
+        <div class="rodape-detalhes">
+            <% if (restanteMs !== null) { %>
+                <span class="rodape-pill rodape-sessao" id="rodape-sessao" data-restante-ms="<%= restanteMs %>">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span id="texto-sessao">Sessão expira em <strong id="tempo-sessao">--:--</strong></span>
+                </span>
+            <% } %>
+            <span class="rodape-versao">v1.0.0</span>
+        </div>
+    </div>
+</footer>
+
+<% if (restanteMs !== null) { %>
+<script>
+    (function () {
+        const container = document.getElementById('rodape-sessao');
+        const tempoEl = document.getElementById('tempo-sessao');
+        const textoEl = document.getElementById('texto-sessao');
+        if (!container || !tempoEl || !textoEl) return;
+
+        const restanteInicial = Number(container.dataset.restanteMs) || 0;
+        const expiraEm = Date.now() + restanteInicial;
+
+        function atualizarContador() {
+            const faltaMs = Math.max(0, expiraEm - Date.now());
+            const totalSegundos = Math.floor(faltaMs / 1000);
+            const minutos = String(Math.floor(totalSegundos / 60)).padStart(2, '0');
+            const segundos = String(totalSegundos % 60).padStart(2, '0');
+
+            if (totalSegundos <= 0) {
+                container.classList.remove('alerta');
+                container.classList.add('expirada');
+                textoEl.textContent = 'Sessão expirada';
+                return false;
+            }
+
+            tempoEl.textContent = minutos + ':' + segundos;
+
+            if (totalSegundos <= 300) {
+                container.classList.add('alerta');
+            }
+            return true;
+        }
+
+        if (atualizarContador()) {
+            const timer = setInterval(() => {
+                if (!atualizarContador()) {
+                    clearInterval(timer);
+                }
+            }, 1000);
+        }
+    })();
+</script>
+<% } %>
