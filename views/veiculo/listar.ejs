@@ -6,8 +6,74 @@
     <link rel="stylesheet" href="/css/style.css">
     <title>Veículos - Oficina Mecânica</title>
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna modulo-veiculos">
     <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <div class="cabecalho-titulo">
+                <div class="cabecalho-icone">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                        <circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Veículos Cadastrados</h2>
+                    <p>Gerencie a frota vinculada aos clientes da oficina</p>
+                </div>
+            </div>
+
+            <div class="cabecalho-acoes">
+                <a href="/veiculo/criar" class="btn-novo">+ Novo Veículo</a>
+            </div>
+        </div>
+
+        <form action="/veiculo/lista" method="GET" class="form-busca">
+            <input type="text" name="busca" placeholder="Buscar por placa, marca, modelo ou proprietário..." value="<%= typeof busca !== 'undefined' ? busca : '' %>">
+            <button type="submit">Buscar</button>
+            <% if (typeof busca !== 'undefined' && busca) { %>
+                <a href="/veiculo/lista" class="btn-limpar">Limpar</a>
+            <% } %>
+        </form>
+
+        <div class="tabela-card">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Placa</th>
+                        <th>Marca / Modelo</th>
+                        <th>Ano</th>
+                        <th>Proprietário</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% veiculos.forEach(v => { %>
+                        <tr>
+                            <td>
+                                <% if (v.foto) { %>
+                                    <img src="<%= v.foto %>" alt="<%= v.modelo %>" style="width: 80px; height: 52px; object-fit: cover; border-radius: 6px;">
+                                <% } else { %>
+                                    <span style="color: #888; font-size: 12px;">Sem foto</span>
+                                <% } %>
+                            </td>
+                            <td><strong><%= v.placa %></strong></td>
+                            <td><%= v.marca %> <%= v.modelo %></td>
+                            <td><%= v.ano %></td>
+                            <td><%= v.nome_cliente || 'Não informado' %></td>
+                            <td class="acoes">
+                                <a href="/veiculo/editar/<%= v.id_veiculos %>" class="btn-editar">Editar</a>
+                                <a href="/veiculo/apagar/<%= v.id_veiculos %>" class="btn-apagar">Apagar</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
     <%- include('../partials/rodape') %>
 </body>
 </html>

@@ -6,8 +6,41 @@
     <link rel="stylesheet" href="/css/style.css">
     <title>Excluir Agendamento - Oficina Mecânica</title>
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna modulo-agendamentos">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <div class="cabecalho-titulo">
+                <div>
+                    <h2>Confirmar Exclusão</h2>
+                    <p>Esta ação removerá o agendamento permanentemente do sistema</p>
+                </div>
+            </div>
+            <a href="/agendamento/lista" class="btn-voltar">← Voltar à Lista</a>
+        </div>
+
+        <div class="form-card">
+            <div class="alerta-exclusao">
+                <strong>Atenção:</strong> Tem certeza que deseja cancelar e apagar este agendamento? Essa operação não pode ser desfeita.
+            </div>
+
+            <div class="dados-exclusao">
+                <p><strong>Data / Hora:</strong> <%= agendamento.data_hora %></p>
+                <p><strong>Veículo:</strong> <%= agendamento.placa %> - <%= agendamento.modelo %></p>
+                <p><strong>Serviço:</strong> <%= agendamento.servico %></p>
+            </div>
+
+            <form action="/agendamento/apagar" method="POST">
+                <input type="hidden" name="id" value="<%= agendamento.id_agendamento %>">
+                <div class="acoes-exclusao">
+                    <a href="/agendamento/lista" class="btn-voltar">Cancelar</a>
+                    <button type="submit" class="btn-confirmar-exclusao">Confirmar Exclusão</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
     <%- include('../partials/rodape') %>
 </body>
 </html>

@@ -6,8 +6,63 @@
     <link rel="stylesheet" href="/css/style.css">
     <title>Novo Agendamento - Oficina Mecânica</title>
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna modulo-agendamentos">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <div class="cabecalho-titulo">
+                <div class="cabecalho-icone">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Novo Agendamento</h2>
+                    <p>Selecione o veículo, a data e o serviço a ser realizado</p>
+                </div>
+            </div>
+            <a href="/agendamento/lista" class="btn-voltar">← Voltar à Lista</a>
+        </div>
+
+        <div class="form-card">
+            <form action="/agendamento/criar" method="POST">
+                <label for="id_veiculo">Veículo:</label>
+                <select id="id_veiculo" name="id_veiculo" required>
+                    <option value="">Selecione o veículo...</option>
+                    <% veiculos.forEach(v => { %>
+                        <option value="<%= v.id_veiculo %>">
+                            <%= v.placa %> - <%= v.marca %> <%= v.modelo %> (<%= v.nome_cliente %>)
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="data_hora">Data e Horário:</label>
+                <input type="datetime-local" id="data_hora" name="data_hora" required>
+
+                <label for="servico">Descrição do Serviço:</label>
+                <input type="text" id="servico" name="servico" required placeholder="Ex: Troca de óleo, Revisão de freios, Alinhamento">
+
+                <label for="status">Status:</label>
+                <select id="status" name="status" required>
+                    <option value="Agendado">Agendado</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluído">Concluído</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+
+                <label for="observacoes">Observações (opcional):</label>
+                <textarea id="observacoes" name="observacoes" rows="3" placeholder="Detalhes adicionais relatados pelo cliente..."></textarea>
+
+                <button type="submit" class="btn-salvar">Salvar Agendamento</button>
+            </form>
+        </div>
+    </main>
+
     <%- include('../partials/rodape') %>
 </body>
 </html>

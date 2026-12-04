@@ -6,8 +6,71 @@
     <link rel="stylesheet" href="/css/style.css">
     <title>Agendamentos - Oficina Mecânica</title>
 </head>
-<body class="pagina-interna">
+<body class="pagina-interna modulo-agendamentos">
     <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <div class="cabecalho-titulo">
+                <div class="cabecalho-icone">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                        <path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Agendamentos de Serviços</h2>
+                    <p>Consulte e gerencie os horários e ordens de serviço da oficina</p>
+                </div>
+            </div>
+
+            <div class="cabecalho-acoes">
+                <a href="/agendamento/criar" class="btn-novo">+ Novo Agendamento</a>
+            </div>
+        </div>
+
+        <form action="/agendamento/lista" method="GET" class="form-busca">
+            <input type="text" name="busca" placeholder="Buscar por serviço, placa ou cliente..." value="<%= typeof busca !== 'undefined' ? busca : '' %>">
+            <button type="submit">Buscar</button>
+            <% if (typeof busca !== 'undefined' && busca) { %>
+                <a href="/agendamento/lista" class="btn-limpar">Limpar</a>
+            <% } %>
+        </form>
+
+        <div class="tabela-card">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Data / Hora</th>
+                        <th>Veículo</th>
+                        <th>Cliente</th>
+                        <th>Serviço</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% agendamentos.forEach(a => { %>
+                        <tr>
+                            <td><strong><%= a.data_hora %></strong></td>
+                            <td><%= a.placa %> - <%= a.modelo %></td>
+                            <td><%= a.nome_cliente %></td>
+                            <td><%= a.servico %></td>
+                            <td><%= a.status %></td>
+                            <td class="acoes">
+                                <a href="/agendamento/editar/<%= a.id_agendamento %>" class="btn-editar">Editar</a>
+                                <a href="/agendamento/apagar/<%= a.id_agendamento %>" class="btn-apagar">Apagar</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
     <%- include('../partials/rodape') %>
 </body>
-</html> 
+</html>
